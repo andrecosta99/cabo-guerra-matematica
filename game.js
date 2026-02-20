@@ -30,7 +30,14 @@ const translations = {
     opMul: "Multiplicação",
     opDiv: "Divisão",
     opMix: "Mistura",
-    training: "Modo treino (sem tempo)"
+    training: "Modo treino (sem tempo)",
+    footerAbout: "👤 Sobre o Autor",
+    modalClose: "Fechar",
+    modalBio: 'Educador e Consultor em Inteligência Artificial e Tecnologias Digitais.<br>Fundador <a href="https://superhumano.ai" target="_blank" rel="noopener" style="color:var(--blue-dark);font-weight:700;text-decoration:none">SuperHumano AI</a>',
+    modalPitchTag: "🤖 Aplicação feita com IA",
+    modalPitchText: "Ajudo profissionais e educadores a tirarem partido da IA com eficiência, criatividade, ética e segurança.",
+    modalPitchCta: "Formações para a sua organização ou escola →",
+    modalCC: "— Livre para usar, partilhar e adaptar com atribuição."
   },
   en: {
     title: "Tug of War: Mathematics",
@@ -58,7 +65,14 @@ const translations = {
     opMul: "Multiplication",
     opDiv: "Division",
     opMix: "Mixed",
-    training: "Training mode (no timer)"
+    training: "Training mode (no timer)",
+    footerAbout: "👤 About the Author",
+    modalClose: "Close",
+    modalBio: 'Educator and Consultant in Artificial Intelligence and Digital Technologies.<br>Founder of <a href="https://superhumano.ai" target="_blank" rel="noopener" style="color:var(--blue-dark);font-weight:700;text-decoration:none">SuperHumano AI</a>',
+    modalPitchTag: "🤖 App built with AI",
+    modalPitchText: "I help professionals and educators make the most of AI with efficiency, creativity, ethics and safety.",
+    modalPitchCta: "Training for your organisation or school →",
+    modalCC: "— Free to use, share and adapt with attribution."
   },
   fr: {
     title: "Tir à la corde : Mathématiques",
@@ -86,7 +100,14 @@ const translations = {
     opMul: "Multiplication",
     opDiv: "Division",
     opMix: "Mélange",
-    training: "Mode entraînement (sans temps)"
+    training: "Mode entraînement (sans temps)",
+    footerAbout: "👤 À propos de l'auteur",
+    modalClose: "Fermer",
+    modalBio: 'Formateur et Consultant en Intelligence Artificielle et Technologies Numériques.<br>Fondateur de <a href="https://superhumano.ai" target="_blank" rel="noopener" style="color:var(--blue-dark);font-weight:700;text-decoration:none">SuperHumano AI</a>',
+    modalPitchTag: "🤖 Application créée avec l'IA",
+    modalPitchText: "J'aide les professionnels et les éducateurs à tirer parti de l'IA avec efficacité, créativité, éthique et sécurité.",
+    modalPitchCta: "Formations pour votre organisation ou école →",
+    modalCC: "— Libre d'utilisation, de partage et d'adaptation avec attribution."
   }
 };
 
@@ -166,6 +187,14 @@ function applyLanguage() {
   $$("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     el.textContent = t(key);
+  });
+  $$("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    el.innerHTML = t(key);
+  });
+  $$("[data-i18n-aria]").forEach(el => {
+    const key = el.getAttribute("data-i18n-aria");
+    el.setAttribute("aria-label", t(key));
   });
   $$("#cfg-operation option").forEach(opt => {
     const k = opt.getAttribute("data-i18n-opt");
