@@ -615,12 +615,15 @@ body {
   justify-content: center;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+  border: 4px solid #fff;
+  outline: 2px solid #dbeafe;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.15);
 }
 .author-avatar img {
   width: 100%; height: 100%;
   object-fit: cover;
   position: absolute; inset: 0;
+  display: block;
 }
 .avatar-initials {
   color: #fff;
