@@ -385,7 +385,8 @@ body {
 /* ============ TEAMS ROW ============ */
 #screen-game.active {
   justify-content: flex-start;
-  padding-top: 46px;
+  padding-top: 62px;   /* espaço abaixo da lang-bar (~40px) + respiro */
+  padding-bottom: 56px; /* espaço acima do footer fixo (~38px) + margem */
 }
 
 #teams-row {
@@ -522,22 +523,163 @@ body {
   position: fixed;
   bottom: 0;
   left: 0; right: 0;
-  text-align: center;
-  padding: 8px 16px;
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  font-size: 0.82rem;
   color: #64748b;
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.92);
   backdrop-filter: blur(6px);
   z-index: 100;
+  box-shadow: 0 -1px 8px rgba(0,0,0,0.06);
+  flex-wrap: wrap;
 }
-#site-footer a {
+.footer-sep { opacity: 0.35; }
+
+.footer-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+.footer-link:hover { opacity: 0.7; }
+
+.footer-link-btn {
+  border: none;
+  background: none;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.15s;
+  font-family: inherit;
+}
+.footer-link-btn:hover { opacity: 0.7; }
+
+/* ============ MODAL: SOBRE O AUTOR ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 32px 28px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modalIn {
+  0%   { transform: scale(0.88); opacity: 0; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  border: none;
+  background: #f1f5f9;
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #64748b;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: #e2e8f0; }
+
+/* Avatar (foto ou iniciais) */
+.author-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+.author-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute; inset: 0;
+}
+.avatar-initials {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  z-index: 1;
+}
+/* Quando a imagem carrega, esconde as iniciais */
+.author-avatar img[src]:not([src=""]) + .avatar-initials { display: none; }
+
+.modal-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+.modal-bio {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.modal-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: #f0f4ff;
+  color: var(--blue-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  transition: background 0.15s;
+}
+.modal-links a:hover { background: #dbeafe; }
+
+.modal-cc {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+  font-size: 0.83rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+.modal-cc a {
   color: var(--blue);
   text-decoration: none;
   font-weight: 600;
 }
-#site-footer a:hover {
-  text-decoration: underline;
-}
+.modal-cc a:hover { text-decoration: underline; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 700px) {
@@ -556,4 +698,92 @@ body {
   .numpad { max-width: 320px; gap: 7px; }
   .question-box { font-size: 2.2rem; }
   #tug-scene { height: 280px; }
+}
+
+/* ============ MOBILE LANDSCAPE (telemóvel deitado) ============ */
+/*
+ * Otimizado para dois jogadores no mesmo telemóvel em horizontal.
+ * As duas equipas ficam lado a lado, a cena fica compacta no topo.
+ * Aplica apenas quando o ecrã tem menos de 520px de altura (telemóvel).
+ */
+@media (orientation: landscape) and (max-height: 520px) {
+
+  /* ── Lang-bar compacta ── */
+  #lang-bar {
+    padding: 3px 10px;
+    gap: 5px;
+  }
+  .lang-btn {
+    padding: 2px 9px;
+    font-size: 0.72rem;
+  }
+  #sound-toggle {
+    padding: 2px 7px;
+    font-size: 0.82rem;
+    margin-left: 5px;
+  }
+
+  /* ── Footer escondido (poupa espaço) ── */
+  #site-footer { display: none; }
+
+  /* ── Ecrã de jogo ── */
+  #screen-game.active {
+    padding-top: 32px;
+    padding-bottom: 6px;
+  }
+
+  /* ── Timer mais fino ── */
+  #timer-bar-wrapper {
+    height: 16px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+  }
+  #timer-text { font-size: 0.68rem; }
+
+  /* ── Cena compacta: mostra os scores e um pouco do cenário ── */
+  #tug-scene {
+    height: 68px;
+    margin-bottom: 3px;
+  }
+  .scene-score {
+    padding: 2px 9px;
+    border-radius: 8px;
+  }
+  .scene-score-label { font-size: 0.58rem; }
+  .scene-score-value { font-size: 1rem; }
+
+  /* ── Equipas lado a lado (horizontal) ── */
+  #teams-row {
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 0;
+    flex: 1;
+  }
+
+  /* ── Painel de cada equipa compacto ── */
+  .team-panel {
+    padding: 5px 6px 5px;
+    gap: 3px;
+  }
+  .question-box {
+    font-size: 1rem;
+    padding: 3px 10px;
+    min-width: unset;
+  }
+  .answer-display {
+    font-size: 1rem;
+    min-height: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  /* ── Numpad compacto ── */
+  .numpad {
+    max-width: 100%;
+    gap: 3px;
+  }
+  .num-btn {
+    height: 36px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+  }
 }

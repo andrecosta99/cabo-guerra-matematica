@@ -528,6 +528,41 @@ function init() {
   $("#btn-play-again").addEventListener("click", () => startGame());
   $("#btn-result-settings").addEventListener("click", () => { populateSettings(); showScreen("#screen-settings"); });
   $("#btn-result-home").addEventListener("click", () => showScreen("#screen-start"));
+
+  // About modal
+  initAboutModal();
+}
+
+// ─── About modal ─────────────────────────────────────────
+function initAboutModal() {
+  const overlay  = $("#modal-about");
+  const btnAbout = $("#btn-about");
+  const btnClose = $("#modal-close");
+  if (!overlay || !btnAbout) return;
+
+  function openModal() {
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    btnClose.focus();
+  }
+  function closeModal() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    btnAbout.focus();
+  }
+
+  btnAbout.addEventListener("click", openModal);
+  btnClose.addEventListener("click", closeModal);
+
+  // Fecha ao clicar fora do card
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeModal();
+  });
+
+  // Fecha com Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !overlay.hidden) closeModal();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", init);

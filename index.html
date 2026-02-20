@@ -176,6 +176,9 @@
           <linearGradient id="skin4" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#d4a76a"/><stop offset="100%" stop-color="#c49454"/>
           </linearGradient>
+          <linearGradient id="skin5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7D4A2B"/><stop offset="100%" stop-color="#5C3015"/>
+          </linearGradient>
         </defs>
 
         <g id="tug-group">
@@ -184,8 +187,8 @@
           <line x1="100" y1="148" x2="800" y2="148" stroke="#C4A23A" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.5"/>
 
           <!-- HANDS on the rope (blue team grips) -->
-          <circle cx="340" cy="148" r="7" fill="#f5c69a" stroke="#d4a574" stroke-width="1.5"/>
-          <circle cx="270" cy="148" r="7" fill="#a3662a" stroke="#8a5520" stroke-width="1.5"/>
+          <circle cx="340" cy="148" r="7" fill="#7D4A2B" stroke="#5C3015" stroke-width="1.5"/>
+          <circle cx="270" cy="148" r="7" fill="#f5c69a" stroke="#d4a574" stroke-width="1.5"/>
           <circle cx="200" cy="148" r="7" fill="#f5cba7" stroke="#d4a574" stroke-width="1.5"/>
           <!-- HANDS on the rope (red team grips) -->
           <circle cx="560" cy="148" r="7" fill="#f5c69a" stroke="#d4a574" stroke-width="1.5"/>
@@ -201,7 +204,7 @@
 
           <!-- ===== BLUE TEAM (left, leaning LEFT, arms reach RIGHT to rope) ===== -->
 
-          <!-- Blue Boy 1 (closest) -->
+          <!-- Blue Boy 1 (closest) - pele escura -->
           <g class="svg-puller blue-puller bp1">
             <!-- Legs bracing on ground -->
             <line x1="352" y1="170" x2="338" y2="205" stroke="#1e3a5f" stroke-width="10" stroke-linecap="round"/>
@@ -211,13 +214,13 @@
             <!-- Body leaning back-left -->
             <ellipse cx="348" cy="152" rx="16" ry="24" fill="#2563eb" transform="rotate(18,348,152)"/>
             <!-- Arms to rope grip at (340,148) -->
-            <line x1="340" y1="136" x2="340" y2="148" stroke="url(#skin1)" stroke-width="8" stroke-linecap="round"/>
-            <line x1="350" y1="140" x2="340" y2="148" stroke="url(#skin1)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="340" y1="136" x2="340" y2="148" stroke="url(#skin5)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="350" y1="140" x2="340" y2="148" stroke="url(#skin5)" stroke-width="8" stroke-linecap="round"/>
             <!-- Head -->
-            <circle cx="332" cy="118" r="17" fill="url(#skin1)"/>
-            <!-- Hair -->
-            <ellipse cx="330" cy="106" rx="16" ry="10" fill="#3b2f1e"/>
-            <ellipse cx="322" cy="112" rx="6" ry="8" fill="#3b2f1e"/>
+            <circle cx="332" cy="118" r="17" fill="url(#skin5)"/>
+            <!-- Hair (curto, escuro) -->
+            <ellipse cx="330" cy="106" rx="16" ry="10" fill="#1a0e06"/>
+            <ellipse cx="322" cy="112" rx="6" ry="8" fill="#1a0e06"/>
             <!-- Eyes -->
             <circle cx="326" cy="117" r="2.5" fill="#1e293b"/><circle cx="338" cy="117" r="2.5" fill="#1e293b"/>
             <circle cx="327" cy="116" r="1" fill="#fff"/><circle cx="339" cy="116" r="1" fill="#fff"/>
@@ -225,7 +228,7 @@
             <path d="M328 124 Q333 128 338 124" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
           </g>
 
-          <!-- Blue Girl 2 (middle) - ponytail -->
+          <!-- Blue Girl 2 (middle) - ponytail loira -->
           <g class="svg-puller blue-puller bp2">
             <line x1="280" y1="172" x2="264" y2="207" stroke="#1e3a5f" stroke-width="9" stroke-linecap="round"/>
             <ellipse cx="260" cy="209" rx="10" ry="5" fill="#333"/>
@@ -236,14 +239,14 @@
             <!-- Skirt -->
             <ellipse cx="277" cy="173" rx="16" ry="5" fill="#2563eb"/>
             <!-- Arms to grip at (270,148) -->
-            <line x1="270" y1="138" x2="270" y2="148" stroke="url(#skin2)" stroke-width="7" stroke-linecap="round"/>
-            <line x1="280" y1="142" x2="270" y2="148" stroke="url(#skin2)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="270" y1="138" x2="270" y2="148" stroke="url(#skin1)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="280" y1="142" x2="270" y2="148" stroke="url(#skin1)" stroke-width="7" stroke-linecap="round"/>
             <!-- Head -->
-            <circle cx="258" cy="120" r="16" fill="url(#skin2)"/>
-            <!-- Hair + ponytail -->
-            <ellipse cx="256" cy="108" rx="15" ry="9" fill="#1a1a2e"/>
-            <ellipse cx="246" cy="112" rx="7" ry="5" fill="#1a1a2e"/>
-            <path d="M244 114 Q234 132 240 150" stroke="#1a1a2e" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="258" cy="120" r="16" fill="url(#skin1)"/>
+            <!-- Hair loira + rabo-de-cavalo -->
+            <ellipse cx="256" cy="108" rx="15" ry="9" fill="#d4a820"/>
+            <ellipse cx="246" cy="112" rx="7" ry="5" fill="#d4a820"/>
+            <path d="M244 114 Q234 132 240 150" stroke="#d4a820" stroke-width="7" fill="none" stroke-linecap="round"/>
             <!-- Headband -->
             <rect x="243" y="112" width="26" height="3" rx="1.5" fill="#60a5fa"/>
             <!-- Eyes + lashes -->
@@ -435,8 +438,46 @@
 
   <!-- FOOTER -->
   <footer id="site-footer">
-    Desenvolvido por <a href="https://andrefcosta.com" target="_blank" rel="noopener">André F. Costa</a> &amp; <a href="https://superhumano.ai" target="_blank" rel="noopener">SuperHumano AI</a>
+    <button id="btn-about" class="footer-link-btn">👤 Sobre o Autor</button>
+    <span class="footer-sep">·</span>
+    <a href="https://github.com/andrecosta99/cabo-guerra-matematica" target="_blank" rel="noopener" class="footer-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub
+    </a>
   </footer>
+
+  <!-- MODAL: Sobre o Autor -->
+  <div id="modal-about" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Fechar">✕</button>
+
+      <!-- Foto — substitui o src pelo URL da tua foto -->
+      <div class="author-avatar">
+        <img src="foto.jpg" alt="André F. Costa" id="author-photo" onerror="this.style.display='none'">
+        <span class="avatar-initials">AFC</span>
+      </div>
+
+      <h3 id="modal-title" class="modal-name">André F. Costa</h3>
+      <p class="modal-bio">Formador e Consultor em Inteligência Artificial e Análise de Dados.<br>
+        Fundador <strong>SuperHumano AI</strong> · Professor Universitário</p>
+
+      <div class="modal-links">
+        <a href="https://andrefcosta.com" target="_blank" rel="noopener">🌐 andrefcosta.com</a>
+        <a href="https://superhumano.ai" target="_blank" rel="noopener">🤖 SuperHumano AI</a>
+        <a href="https://www.linkedin.com/in/andrefcosta" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="https://github.com/andrecosta99/cabo-guerra-matematica" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Código fonte
+        </a>
+      </div>
+
+      <div class="modal-cc">
+        <p>
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.pt" target="_blank" rel="noopener">⚖️ Creative Commons BY 4.0</a>
+          — Livre para usar, partilhar e adaptar com atribuição.
+        </p>
+        <p style="font-size:0.8rem;opacity:0.7;margin-top:4px">Feito com Claude Code &amp; SuperHumano AI</p>
+      </div>
+    </div>
+  </div>
 
   <script src="game.js"></script>
 </body>
