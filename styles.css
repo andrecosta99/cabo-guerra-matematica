@@ -667,15 +667,53 @@ body {
 }
 .modal-links a:hover { background: #dbeafe; }
 
+.modal-pitch {
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.modal-pitch-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.modal-pitch-text {
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+.modal-pitch-cta {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: background 0.15s, transform 0.15s;
+}
+.modal-pitch-cta:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
 .modal-cc {
   border-top: 1px solid #e2e8f0;
-  padding-top: 16px;
-  font-size: 0.83rem;
-  color: #64748b;
+  padding-top: 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
   line-height: 1.6;
 }
 .modal-cc a {
-  color: var(--blue);
+  color: #64748b;
   text-decoration: none;
   font-weight: 600;
 }
