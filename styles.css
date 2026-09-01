@@ -77,7 +77,12 @@ body {
 .screen {
   display: none;
   padding: 50px 16px 16px;
-  min-height: 100vh;
+  min-height: 100dvh;
+}
+#screen-game {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
 }
 .screen.active {
   display: flex;
@@ -402,6 +407,7 @@ body {
 
 .team-panel {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -409,11 +415,13 @@ body {
   gap: 6px;
   border-radius: var(--radius);
   box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  overflow: hidden;
 }
 .team-blue { background: var(--blue-light); }
 .team-red  { background: var(--red-light); }
 
 .question-box {
+  flex-shrink: 0;
   background: #fff;
   border-radius: var(--radius);
   padding: 10px 22px;
@@ -426,6 +434,7 @@ body {
 }
 
 .answer-display {
+  flex-shrink: 0;
   font-size: 2rem;
   font-weight: 800;
   min-height: 2.4rem;
@@ -435,17 +444,22 @@ body {
 .team-blue .answer-display { color: var(--blue-dark); }
 .team-red  .answer-display { color: var(--red-dark); }
 
-/* Numpad */
+/* Numpad — fluido: cresce para preencher o painel automaticamente */
 .numpad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
   gap: 5px;
   width: 100%;
   max-width: 280px;
+  flex: 1;
+  min-height: 0;
 }
 
 .num-btn {
-  height: 58px;
+  height: 100%;
+  min-height: 44px;
+  max-height: 96px;
   border: none;
   border-radius: 10px;
   font-size: 1.45rem;
@@ -725,20 +739,64 @@ body {
 /* ============ RESPONSIVE ============ */
 @media (max-width: 700px) {
   html { font-size: 14px; }
-  #tug-scene { height: 180px; }
-  #teams-row { flex-direction: column; gap: 8px; }
-  .numpad { max-width: 260px; }
-  .num-btn { height: 50px; font-size: 1.3rem; }
-  .question-box { font-size: 1.4rem; padding: 8px 14px; }
-  .scene-score-value { font-size: 1.2rem; }
+
+  /* Ecrã de jogo compacto */
+  #screen-game.active {
+    padding-top: 50px;
+    padding-bottom: 46px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  /* Timer compacto */
+  #timer-bar-wrapper { height: 22px; margin-bottom: 4px; border-radius: 10px; }
+  #timer-text { font-size: 0.72rem; }
+
+  /* Cena mini — esconde decoração, mostra só os scores */
+  #tug-scene { height: 58px; margin-bottom: 4px; border-radius: 10px; }
+  #tug-sky { background: linear-gradient(135deg, #e0f2fe, #f0f4ff); }
+  .scene-score-value { font-size: 1.3rem; }
+  .scene-score-label { font-size: 0.65rem; }
+  .scene-score { padding: 4px 10px; border-radius: 8px; top: 6px; }
+
+  /* Equipas lado a lado (não empilhadas) */
+  #teams-row { flex-direction: row; gap: 6px; margin-top: 0; }
+
+  /* Painel compacto */
+  .team-panel { padding: 6px 5px; gap: 4px; justify-content: center; }
+  .question-box { font-size: 1.25rem; padding: 5px 8px; min-width: unset; }
+  .answer-display { font-size: 1.2rem; min-height: 1.4rem; letter-spacing: 2px; }
+
+  /* Numpad mobile: volta a alturas fixas (não fluido) */
+  .numpad { flex: none; max-width: 100%; gap: 4px; grid-template-rows: auto; }
+  .num-btn { height: 44px; max-height: none; font-size: 1.15rem; border-radius: 8px; }
+
+  /* Ecrã inicial */
   .start-buttons { flex-direction: column; }
+  .start-buttons .btn { min-width: unset; width: 100%; max-width: 320px; }
+  #screen-start h1 { font-size: 1.8rem; margin-bottom: 16px; }
+}
+
+/* Portrait only: esconde decoração da cena (landscape tem a sua própria lógica) */
+@media (max-width: 700px) and (orientation: portrait) {
+  #tug-ground, #center-line, .scene-cloud, #tug-svg { display: none; }
 }
 
 @media (min-width: 1200px) {
-  .num-btn { height: 72px; font-size: 1.7rem; }
+  .num-btn { font-size: 1.7rem; max-height: 110px; }
   .numpad { max-width: 320px; gap: 7px; }
   .question-box { font-size: 2.2rem; }
   #tug-scene { height: 280px; }
+}
+
+@media (min-width: 1600px) {
+  html { font-size: 20px; }
+  .num-btn { font-size: 2rem; max-height: 130px; }
+  .numpad { max-width: 380px; gap: 10px; }
+  .question-box { font-size: 2.6rem; }
+  #tug-scene { height: 340px; }
+  #timer-bar-wrapper { height: 40px; }
+  #timer-text { font-size: 1.2rem; }
 }
 
 /* ============ MOBILE LANDSCAPE (telemóvel deitado) ============ */
