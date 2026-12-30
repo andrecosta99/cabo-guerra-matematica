@@ -92,7 +92,7 @@ Este jogo foi desenvolvido com IA de forma totalmente funcional em poucos passos
 
 > *"Comecei por pedir ao [Perplexity](https://perplexity.ai) para gerar um prompt detalhado. Depois coloquei esse prompt no [Claude Code](https://www.anthropic.com/claude-code) que criou a aplicação completa. Fiz deploy no [Netlify](https://netlify.com) e estava online em minutos."*
 >
-> — André F. Costa
+> — André Bacêlo e Costa
 
 **Stack técnico:**
 - `HTML5 + CSS3 + JavaScript` puro — zero dependências
@@ -142,19 +142,19 @@ cabo-guerra-matematica/
 
 ✅ Podes usar, copiar, adaptar e redistribuir — mesmo para fins comerciais
 ✅ Podes modificar e criar versões derivadas
-⚠️ Deves dar crédito ao autor original: **André F. Costa / SuperHumano AI**
+⚠️ Deves dar crédito ao autor original: **André Bacêlo e Costa / SuperHumano AI**
 
 ---
 
 ## 👤 Autor
 
-**André F. Costa**
+**André Bacêlo e Costa**
 Formador e Consultor em Inteligência Artificial e Análise de Dados
 Fundador [SuperHumano AI](https://superhumano.ai) · Professor Universitário
 
-[![Website](https://img.shields.io/badge/🌐-andrefcosta.com-blue)](https://andrefcosta.com)
+[![Website](https://img.shields.io/badge/🌐-andrebacelocosta.com-blue)](https://www.andrebacelocosta.com)
 [![SuperHumano AI](https://img.shields.io/badge/🤖-SuperHumano%20AI-blueviolet)](https://superhumano.ai)
-[![LinkedIn](https://img.shields.io/badge/💼-LinkedIn-0077B5)](https://www.linkedin.com/in/andrefcosta)
+[![LinkedIn](https://img.shields.io/badge/💼-LinkedIn-0077B5)](https://www.linkedin.com/in/andrecosta)
 
 ---
 
